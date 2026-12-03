@@ -104,6 +104,8 @@
     color: inherit;
     opacity: 0.72;
     cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
     transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   }
   .tg-mbtn:hover {
@@ -116,6 +118,11 @@
   [data-tg="ctrls"] {
     display: flex;
     gap: 8px;
+    align-items: center;
+  }
+  [data-tg="actions"] {
+    display: flex;
+    gap: 6px;
     align-items: center;
   }
   [data-tg="pal"] {
@@ -177,29 +184,35 @@
       right: calc(14px + env(safe-area-inset-right));
       bottom: calc(14px + env(safe-area-inset-bottom));
       gap: 8px;
+      justify-content: center;
     }
     [data-tg="motions"] {
       max-width: 100%;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 18px;
     }
-    [data-tg="motions"]::-webkit-scrollbar { display: none; }
     [data-tg="ctrls"] {
       flex: 1 1 100%;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
-    [data-tg="pal"] { gap: 4px; }
+    [data-tg="pal"] { gap: 5px; }
     [data-tg="sw"] {
-      --sw: clamp(13px, calc((100vw - 175px) / 10), 20px);
-      width: var(--sw) !important;
-      height: var(--sw) !important;
+      width: 18px !important;
+      height: 18px !important;
     }
     [data-tg="dot"] {
-      width: calc(var(--sw) * 0.45) !important;
-      height: calc(var(--sw) * 0.45) !important;
+      width: 8px !important;
+      height: 8px !important;
     }
-    [data-tg="btn"] { padding: 6px 11px; }
+    [data-tg="actions"] {
+      flex: 1 1 100%;
+      justify-content: center;
+      gap: 6px;
+    }
+    [data-tg="btn"] { padding: 6px 12px; }
   }
 </style>
 </head>
@@ -211,10 +224,12 @@
     <div data-tg="motions" id="motions"></div>
     <div data-tg="ctrls">
       <div data-tg="pal" id="pal"></div>
-      <button data-tg="btn" id="btn-regrow" type="button">Regrow</button>
-      <button data-tg="btn" id="btn-png" type="button">PNG</button>
-      <button data-tg="btn" id="btn-mp4" type="button">MP4</button>
-      <button data-tg="btn" id="btn-gif" type="button">GIF</button>
+      <div data-tg="actions">
+        <button data-tg="btn" id="btn-regrow" type="button">Regrow</button>
+        <button data-tg="btn" id="btn-png" type="button">PNG</button>
+        <button data-tg="btn" id="btn-mp4" type="button">MP4</button>
+        <button data-tg="btn" id="btn-gif" type="button">GIF</button>
+      </div>
     </div>
   </div>
 </div>
