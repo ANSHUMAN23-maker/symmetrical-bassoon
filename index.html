@@ -1184,7 +1184,7 @@
         if (enter <= 0.005) continue;
 
         const px = (compact ? 0.5 + (p.x - 0.5) * 0.84 : p.x) * W;
-        const py = p.y * H;
+        const py = (compact && p.y > 0.5 ? p.y - 0.08 : p.y) * H;
 
         const ph = isLoop ? loopPhase + p.ph : t * 0.55 + p.ph;
         const bobX = Math.sin(ph * 0.85) * (isLoop ? W * 0.006 : 5.5);
